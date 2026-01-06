@@ -211,7 +211,7 @@ function computeBalances(list) {
   let totalPayments = 0;
 
   for (const t of list) {
-    const delta = deltaNetMatias(t.from, t.to, t.amount);
+    const delta = deltaNetMatias(t.from, t.amount);
     net += delta;
 
     if (t.type === "loan") totalLoans += t.amount;
@@ -225,11 +225,13 @@ function computeBalances(list) {
   };
 }
 
-function deltaNetMatias(from, to, amount) {
-  if (to === "Matias" && from === "Patty") return amount;
-  if (to === "Patty" && from === "Matias") return -amount;
-  return 0;
+
+function deltaNetMatias(from, amount){
+  // net > 0: Patty le debe a Matias
+  // net < 0: Matias le debe a Patty
+  return (from === "Matias") ? amount : -amount;
 }
+
 
 /* === Textos UI === */
 function pillText(net) {
