@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Préstamos en pareja</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo">₿</div>
+        <div>
+          <h1>Préstamos en pareja</h1>
+          <p class="sub">Matias ↔ Patty · registro rápido y claro</p>
+        </div>
+      </div>
+      <button id="btnExport" class="btn btn-ghost" type="button" title="Exportar JSON">
+        Exportar
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- Form -->
+      <section class="card">
+        <div class="card-h">
+          <h2>Nuevo registro</h2>
+          <p class="muted">Agrega un préstamo o un pago (devolución).</p>
+        </div>
+
+        <form id="txForm" class="form">
+          <div class="row2">
+            <label class="field">
+              <span>Tipo</span>
+              <select id="type" required>
+                <option value="loan">Préstamo</option>
+                <option value="payment">Pago / Devolución</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Fecha</span>
+              <input id="date" type="date" required />
+            </label>
+          </div>
+
+          <div class="row2">
+            <label class="field">
+              <span>De (quién sale el dinero)</span>
+              <select id="from" required>
+                <option value="Matias">Matias</option>
+                <option value="Patty">Patty</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Para (quién recibe)</span>
+              <select id="to" required>
+                <option value="Patty">Patty</option>
+                <option value="Matias">Matias</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row2">
+            <label class="field">
+              <span>Monto (Bs)</span>
+              <input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+            </label>
+
+            <label class="field">
+              <span>Detalle (opcional)</span>
+              <input id="note" type="text" maxlength="60" placeholder="Ej: Taxi, comida, etc." />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <button id="btnClear" class="btn btn-ghost" type="button">Borrar todo</button>
+          </div>
+
+          <p id="msg" class="msg" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Summary -->
+      <section class="card">
+        <div class="card-h">
+          <h2>Resumen</h2>
+          <p class="muted">Saldo neto y totales acumulados.</p>
+        </div>
+
+        <div class="summary">
+          <div class="pill" id="whoOwes">—</div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-label">Saldo Matias</div>
+              <div class="kpi-value" id="balMatias">0.00</div>
+              <div class="kpi-hint">(+ a favor, − en contra)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Saldo Patty</div>
+              <div class="kpi-value" id="balPatty">0.00</div>
+              <div class="kpi-hint">(+ a favor, − en contra)</div>
+            </div>
+          </div>
+
+          <div class="totals">
+            <div class="mini">
+              <div class="mini-title">Total prestado</div>
+              <div class="mini-value" id="totalLoans">0.00</div>
+            </div>
+            <div class="mini">
+              <div class="mini-title">Total pagado</div>
+              <div class="mini-value" id="totalPayments">0.00</div>
+            </div>
+            <div class="mini">
+              <div class="mini-title">Registros</div>
+              <div class="mini-value" id="countTx">0</div>
+            </div>
+          </div>
+
+          <div class="split">
+            <button id="btnSettle" class="btn btn-soft" type="button" title="Recomendación de pago para quedar en cero">
+              ¿Cómo quedamos en cero?
+            </button>
+            <div id="settleText" class="settle muted"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- History -->
+    <section class="card">
+      <div class="card-h row-between">
+        <div>
+          <h2>Historial</h2>
+          <p class="muted">Últimos movimientos primero.</p>
+        </div>
+
+        <div class="filters">
+          <select id="filter" title="Filtrar">
+            <option value="all">Todo</option>
+            <option value="loan">Préstamos</option>
+            <option value="payment">Pagos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="txTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>De → Para</th>
+              <th class="right">Monto</th>
+              <th>Detalle</th>
+              <th class="right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="txTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="empty" class="empty muted">Todavía no hay registros. Agrega el primero arriba 👆</div>
+    </section>
+
+    <footer class="foot muted">
+      Hecho para uso personal · datos guardados en tu navegador (localStorage).
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
